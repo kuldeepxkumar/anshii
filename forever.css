@@ -1,0 +1,745 @@
+.forever-root {
+  --scene-ink: oklch(0.27 0.055 15);
+  --scene-shadow: oklch(0.25 0.08 15 / 0.22);
+  --scene-paper: oklch(0.92 0.065 15);
+  --scene-book: oklch(0.36 0.1 15);
+  --scene-gold: oklch(0.83 0.085 75);
+  --scene-rose: oklch(0.68 0.19 5);
+  --wish-paper: oklch(0.9 0.08 70);
+
+  --background: oklch(0.31 0.07 10);
+  --foreground: var(--scene-paper);
+  --card: var(--scene-paper);
+  --card-foreground: var(--scene-ink);
+  --primary: var(--scene-rose);
+  --primary-foreground: oklch(0.99 0.01 15);
+  --secondary: oklch(0.88 0.08 15);
+  --muted: oklch(0.89 0.04 35);
+  --muted-foreground: oklch(0.4 0.045 15);
+  --border: oklch(0.8 0.05 30);
+  --input: oklch(0.76 0.05 25);
+  --ring: var(--scene-rose);
+  --paper: oklch(0.96 0.03 85);
+  --ink: oklch(0.3 0.05 30);
+  --leather: var(--scene-book);
+  --leather-deep: oklch(0.22 0.07 355);
+  --gold: var(--scene-gold);
+  --glow-rose: 0 0 18px color-mix(in oklab, var(--primary) 70%, transparent);
+  --glow-gold: 0 0 18px color-mix(in oklab, var(--gold) 70%, transparent);
+
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  color: var(--foreground);
+  background-color: var(--background);
+}
+
+/* Custom semantic tokens scoped safely away from dark cosmic universe.css */
+.forever-root .font-display {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.forever-root .font-hand {
+  font-family: 'Caveat', 'Segoe Script', cursive;
+}
+
+.forever-root .bg-background {
+  background-color: var(--background);
+}
+
+.forever-root .bg-background\/75 {
+  background-color: color-mix(in oklab, var(--background) 75%, transparent);
+}
+
+.forever-root .bg-card {
+  background-color: var(--card);
+}
+
+.forever-root .bg-card\/95 {
+  background-color: color-mix(in oklab, var(--card) 95%, transparent);
+}
+
+.forever-root .bg-paper {
+  background-color: var(--paper);
+}
+
+.forever-root .bg-leather {
+  background-color: var(--leather);
+}
+
+.forever-root .bg-leather\/80 {
+  background-color: color-mix(in oklab, var(--leather) 80%, transparent);
+}
+
+.forever-root .bg-leather-deep {
+  background-color: var(--leather-deep);
+}
+
+.forever-root .bg-primary {
+  background-color: var(--primary);
+}
+
+.forever-root .bg-secondary {
+  background-color: var(--secondary);
+}
+
+.forever-root .bg-muted {
+  background-color: var(--muted);
+}
+
+.forever-root .hover\:bg-secondary:hover {
+  background-color: var(--secondary);
+}
+
+.forever-root .hover\:bg-muted:hover {
+  background-color: var(--muted);
+}
+
+.forever-root .hover\:bg-primary:hover {
+  background-color: var(--primary);
+}
+
+.forever-root .text-foreground {
+  color: var(--foreground);
+}
+
+.forever-root .text-card-foreground {
+  color: var(--card-foreground);
+}
+
+.forever-root .text-ink {
+  color: var(--ink);
+}
+
+.forever-root .text-gold {
+  color: var(--gold);
+}
+
+.forever-root .text-primary {
+  color: var(--primary);
+}
+
+.forever-root .text-primary-foreground {
+  color: var(--primary-foreground);
+}
+
+.forever-root .text-muted-foreground {
+  color: var(--muted-foreground);
+}
+
+.forever-root .placeholder\:text-muted-foreground::placeholder {
+  color: var(--muted-foreground);
+}
+
+.forever-root .border-gold {
+  border-color: var(--gold);
+}
+
+.forever-root .border-border {
+  border-color: var(--border);
+}
+
+.forever-root .border-input {
+  border-color: var(--input);
+}
+
+.forever-root .ring-primary {
+  --tw-ring-color: var(--primary);
+}
+
+.forever-root .focus-visible\:outline-ring:focus-visible {
+  outline-color: var(--ring);
+}
+
+.forever-root .focus-visible\:ring-ring:focus-visible {
+  --tw-ring-color: var(--ring);
+}
+
+/* Scene & photo layout */
+.forever-root .natural-scene,
+.forever-root .natural-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.forever-root .natural-photo {
+  object-fit: cover;
+  object-position: center;
+  user-select: none;
+}
+
+.forever-root .natural-shade {
+  display: none;
+}
+
+.forever-root .pink-garden .natural-heading {
+  position: absolute;
+  left: 24px;
+  top: 18px;
+  z-index: 15;
+  color: var(--scene-ink);
+  background: var(--scene-paper);
+  border: 1px solid var(--scene-gold);
+  border-radius: 999px;
+  padding: 6px 16px;
+  box-shadow: 0 3px 10px var(--scene-shadow);
+  transition:
+    translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease;
+}
+
+.forever-root .pink-garden .natural-heading:hover {
+  translate: 0 -2px;
+  box-shadow: 0 8px 18px var(--scene-shadow);
+}
+
+.forever-root .natural-heading p {
+  display: none;
+}
+
+.forever-root .natural-heading h2 {
+  font-size: 16px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.forever-root .quiet-temple .natural-heading {
+  position: absolute;
+  left: 24px;
+  top: 18px;
+  z-index: 15;
+  color: var(--scene-ink);
+  background: color-mix(in oklab, var(--scene-paper) 82%, transparent);
+  backdrop-filter: blur(6px);
+  border: 1px solid var(--scene-gold);
+  border-radius: 999px;
+  padding: 6px 18px;
+  box-shadow: 0 3px 12px var(--scene-shadow);
+}
+
+.forever-root .quiet-temple .natural-heading h2 {
+  font-size: 20px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.forever-root .natural-diary {
+  display: none;
+}
+
+/* Floating capsule action buttons - compact, clean, arranged */
+.forever-root .garden-label {
+  border: 1px solid var(--scene-gold);
+  box-shadow: 0 4px 12px var(--scene-shadow);
+  background: var(--scene-paper);
+  color: var(--scene-ink);
+  border-radius: 999px;
+  letter-spacing: 0.01em;
+  transform: none;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+
+.forever-root .garden-label:hover {
+  translate: 0 -2px;
+  box-shadow: 0 10px 20px var(--scene-shadow);
+}
+
+.forever-root .garden-label:active {
+  translate: 0 0;
+}
+
+.forever-root .garden-action-temple {
+  left: 24px !important;
+  top: auto !important;
+  bottom: 20px;
+}
+
+.forever-root .garden-label-gold {
+  left: 19% !important;
+  top: auto !important;
+  bottom: 20px;
+}
+
+.forever-root .garden-action-diary {
+  left: auto !important;
+  right: 24px !important;
+  top: auto !important;
+  bottom: 20px;
+}
+
+/* Calendar positioning & hover */
+.forever-root .scene-calendar {
+  right: 24px !important;
+  top: 64px !important;
+}
+
+.forever-root .scene-calendar section {
+  width: 256px;
+  max-width: calc(100vw - 24px);
+  border: 1px solid var(--scene-gold);
+  box-shadow: 0 6px 18px var(--scene-shadow);
+  background: var(--scene-paper);
+  padding: 10px 11px;
+  border-radius: 16px;
+  transition:
+    translate 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease;
+}
+
+.forever-root .scene-calendar section:hover {
+  translate: 0 -2px;
+  box-shadow: 0 12px 24px var(--scene-shadow);
+}
+
+.forever-root .scene-calendar > button {
+  background: var(--scene-paper);
+  color: var(--scene-ink);
+  box-shadow: 0 3px 10px var(--scene-shadow);
+  border: 1px solid var(--scene-gold);
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+
+.forever-root .scene-calendar > button:hover {
+  translate: 0 -2px;
+  box-shadow: 0 8px 18px var(--scene-shadow);
+}
+
+.forever-root .scene-calendar section button {
+  transition:
+    scale 0.25s ease,
+    background-color 0.2s ease;
+}
+
+.forever-root .scene-calendar section button:hover {
+  scale: 1.08;
+}
+
+.forever-root .scene-calendar section button[aria-label='Choose month and year'] {
+  font-size: 16px;
+  line-height: 1.2;
+}
+
+.forever-root .scene-calendar section .cal-day-btn {
+  height: 28px;
+  width: 28px;
+  font-size: 13px;
+}
+
+/* Top-right controls (sound, author name, back to doors) */
+.forever-root .scene-sound {
+  left: auto !important;
+  right: 24px !important;
+  top: 18px !important;
+  bottom: auto !important;
+}
+
+.forever-root .scene-sound button {
+  background: var(--scene-paper);
+  color: var(--scene-ink);
+  box-shadow: 0 3px 10px var(--scene-shadow);
+  border: 1px solid var(--scene-gold);
+  transition:
+    translate 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+
+.forever-root .scene-sound button:hover {
+  translate: 0 -2px;
+  box-shadow: 0 8px 18px var(--scene-shadow);
+}
+
+.forever-root .scene-sound button:active {
+  translate: 0 0;
+}
+
+/* Hanging sealed envelopes on the cherry blossom tree (content hidden inside) */
+.forever-root .natural-wishes {
+  position: absolute;
+  left: 11%;
+  top: 34%;
+  z-index: 12;
+  display: flex;
+  gap: 20px;
+  max-width: 34%;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.forever-root .natural-wish {
+  pointer-events: auto;
+  position: relative;
+  width: 110px;
+  height: 74px;
+  flex-shrink: 0;
+  border-radius: 6px;
+  border: 1px solid oklch(0.76 0.08 55);
+  background: linear-gradient(170deg, #fff5e6 0%, #f6dfb8 100%);
+  color: var(--scene-ink);
+  box-shadow:
+    0 8px 18px rgba(45, 14, 24, 0.34),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  cursor: pointer;
+  overflow: visible;
+  transform-origin: 50% -52px;
+  transform: rotate(-2.5deg);
+  transition:
+    transform 0.45s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.45s ease;
+}
+
+/* Golden twine hanger from branch */
+.forever-root .natural-wish::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  height: 52px;
+  width: 1.5px;
+  transform: translateX(-50%);
+  background: linear-gradient(to bottom, rgba(226, 190, 120, 0.4), #d4a656);
+}
+
+.forever-root .natural-wish .env-knot {
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: #c7933e;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  z-index: 4;
+}
+
+/* Folded top envelope flap */
+.forever-root .natural-wish .env-flap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 40px;
+  background: linear-gradient(180deg, #fae7c8 0%, #eed0a4 100%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  filter: drop-shadow(0 2px 2px rgba(80, 35, 25, 0.22));
+  z-index: 2;
+}
+
+/* Bottom folded pocket creases */
+.forever-root .natural-wish .env-pocket {
+  position: absolute;
+  inset: 0;
+  border-radius: 5px;
+  background:
+    linear-gradient(28deg, transparent 49%, rgba(165, 118, 72, 0.18) 50%, transparent 51%),
+    linear-gradient(152deg, transparent 49%, rgba(165, 118, 72, 0.18) 50%, transparent 51%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Crimson wax heart seal */
+.forever-root .natural-wish .env-seal {
+  position: absolute;
+  left: 50%;
+  top: 37px;
+  transform: translate(-50%, -50%);
+  width: 21px;
+  height: 21px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 11px;
+  line-height: 1;
+  color: #ffe8ef;
+  background: radial-gradient(circle at 35% 30%, #e04d73, #9e1b3c 78%);
+  box-shadow:
+    0 2px 5px rgba(55, 8, 22, 0.45),
+    inset 0 1px 1px rgba(255, 255, 255, 0.35);
+  z-index: 3;
+}
+
+/* Sender tag only (message remains sealed inside) */
+.forever-root .natural-wish .env-sender {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  text-align: center;
+  font-family: 'Caveat', 'Segoe Script', cursive;
+  font-size: 14px;
+  line-height: 1.1;
+  font-weight: 600;
+  color: var(--scene-ink);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  z-index: 2;
+}
+
+.forever-root .natural-wish:nth-child(even) {
+  margin-top: -30px;
+  transform: rotate(2.8deg);
+}
+
+.forever-root .natural-wish:nth-child(n + 4) {
+  display: none;
+}
+
+.forever-root .natural-wish:hover {
+  animation: ofg-swing 2.2s ease-in-out infinite;
+  box-shadow: 0 12px 24px rgba(45, 14, 24, 0.42);
+}
+
+@keyframes ofg-swing {
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  25% {
+    rotate: 3.2deg;
+  }
+  75% {
+    rotate: -3.2deg;
+  }
+}
+
+/* Open Diary Book styling */
+.forever-root .book-stage,
+.forever-root .book-stage > div {
+  perspective: none !important;
+  transform-style: flat !important;
+}
+
+.forever-root .book-stage * {
+  letter-spacing: 0;
+}
+
+.forever-root .book-paper {
+  background: linear-gradient(90deg, color-mix(in oklab, var(--ink) 16%, transparent), transparent 7%), var(--paper);
+  color: var(--ink);
+  transform: none !important;
+}
+
+.forever-root .book-paper-left {
+  background: linear-gradient(270deg, color-mix(in oklab, var(--ink) 16%, transparent), transparent 7%), var(--paper);
+  color: var(--ink);
+}
+
+.forever-root .book-reveal {
+  animation: ofg-page-reveal 0.35s ease-out both;
+}
+
+@keyframes ofg-page-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.forever-root .lined {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent calc(1.9rem - 1px),
+    color-mix(in oklab, var(--ink) 18%, transparent) calc(1.9rem - 1px),
+    color-mix(in oklab, var(--ink) 18%, transparent) 1.9rem
+  );
+  line-height: 1.9rem;
+  background-attachment: local;
+}
+
+/* Interactive petals & hover FX canvas */
+.forever-root .ofg-fx {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.forever-root .quiet-temple .ofg-fx {
+  display: none;
+}
+
+.forever-root .ofg-fx > * {
+  position: absolute;
+  inset: 0;
+}
+
+.forever-root .ofg-clone {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  will-change: transform;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.forever-root .ofg-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.forever-root .ofg-glow {
+  inset: auto;
+  border-radius: 50%;
+  mix-blend-mode: screen;
+  opacity: 0;
+  will-change: opacity, transform;
+  background: radial-gradient(
+    circle,
+    rgba(255, 226, 160, 0.95) 0%,
+    rgba(255, 186, 96, 0.55) 28%,
+    rgba(255, 150, 80, 0.18) 55%,
+    rgba(255, 150, 80, 0) 72%
+  );
+}
+
+.forever-root .ofg-zone {
+  inset: auto;
+  pointer-events: auto;
+  background: transparent;
+}
+
+/* Ultra-wide desktop adjustments */
+@media (min-aspect-ratio: 19/10) {
+  .forever-root .natural-photo {
+    object-position: center 65%;
+  }
+  .forever-root .garden-label-gold {
+    bottom: 20px;
+  }
+  .forever-root .garden-action-diary {
+    bottom: 20px;
+  }
+  .forever-root .scene-calendar {
+    right: 24px !important;
+    top: 64px !important;
+  }
+  .forever-root .scene-calendar section {
+    width: 256px;
+  }
+}
+
+/* Mobile viewport adjustments */
+@media (max-width: 759px) {
+  .forever-root .natural-photo {
+    object-position: 40% center;
+  }
+  .forever-root .pink-garden .natural-heading {
+    left: 14px;
+    top: 14px;
+    padding: 5px 12px;
+  }
+  .forever-root .quiet-temple .natural-heading {
+    left: 14px;
+    top: 14px;
+    padding: 5px 12px;
+  }
+  .forever-root .quiet-temple .natural-heading h2 {
+    font-size: 17px;
+  }
+  .forever-root .natural-heading h2 {
+    font-size: 15px;
+  }
+  .forever-root .scene-sound {
+    right: 14px !important;
+    top: 14px !important;
+  }
+  .forever-root .scene-sound button {
+    height: 34px;
+    padding: 5px 9px;
+    gap: 4px;
+    font-size: 12px;
+  }
+  .forever-root .scene-calendar {
+    right: 14px !important;
+    top: 56px !important;
+  }
+  .forever-root .scene-calendar > button {
+    height: 34px;
+    padding: 5px 11px;
+    font-size: 12px;
+  }
+  .forever-root .scene-calendar section {
+    width: 250px;
+  }
+  .forever-root .scene-calendar section button[aria-label='Choose month and year'] {
+    font-size: 15px;
+  }
+  .forever-root .garden-label {
+    font-size: 13px;
+    padding: 7px 13px;
+    gap: 6px;
+    max-width: calc(100vw - 28px);
+  }
+  .forever-root .garden-label-gold {
+    left: 14px !important;
+    top: auto !important;
+    bottom: 62px;
+  }
+  .forever-root .garden-action-temple {
+    left: 14px !important;
+    top: auto !important;
+    bottom: 18px;
+  }
+  .forever-root .garden-action-diary {
+    left: auto !important;
+    right: 14px !important;
+    top: auto !important;
+    bottom: 18px;
+  }
+  .forever-root .natural-wishes {
+    left: 10%;
+    top: 38%;
+    max-width: 78%;
+    gap: 14px;
+  }
+  .forever-root .natural-wish {
+    width: 92px;
+    height: 64px;
+  }
+  .forever-root .natural-wish .env-flap {
+    height: 34px;
+  }
+  .forever-root .natural-wish .env-seal {
+    top: 31px;
+    width: 18px;
+    height: 18px;
+    font-size: 10px;
+  }
+  .forever-root .natural-wish .env-sender {
+    font-size: 12px;
+    bottom: 4px;
+  }
+  .forever-root .natural-wish:nth-child(even) {
+    margin-top: -18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .forever-root .ofg-fx {
+    display: none;
+  }
+  .forever-root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

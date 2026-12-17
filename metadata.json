@@ -1,0 +1,6 @@
+{
+  "name": "Our Little Universe",
+  "description": "Four Doors. Four Worlds. Countless Memories. One Little Universe of Us.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
